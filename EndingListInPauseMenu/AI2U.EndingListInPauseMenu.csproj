@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>AI2U.EndingListInPauseMenu</AssemblyName>
+    <InformationalVersion>1.0</InformationalVersion>
+    <DebugType>none</DebugType>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GameManagedDir Condition="'$(GameManagedDir)' == ''">$(GameRoot)/AI2U - With you til the end_Data/Managed</GameManagedDir>
+    <BepInExCoreDir Condition="'$(BepInExCoreDir)' == ''">$(GameRoot)/BepInEx/core</BepInExCoreDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../SharedUi/AdaptiveActionLabel.cs" Link="SharedUi/AdaptiveActionLabel.cs" />
+    <Compile Remove="Checks/**/*.cs" />
+    <None Update="Localization/*.json" CopyToOutputDirectory="PreserveNewest" TargetPath="AI2U.EndingListInPauseMenu/Localization/%(Filename)%(Extension)" />
+    <Compile Include="../SharedUi/NativeEndingSelectionSlot.cs;../SharedUi/NativeUiSlot.cs;../SharedUi/PauseMenuSlot.cs;../SharedUi/PauseClipboardHost.cs;../SharedUi/PauseClipboardLayout.cs;../SharedUi/UiContent.cs;../SharedUi/NativeUiReferences.cs" Link="SharedUi/%(Filename)%(Extension)" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameManagedDir)/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(GameManagedDir)/Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="Sirenix.Serialization" HintPath="$(GameManagedDir)/Sirenix.Serialization.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManagedDir)/UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManagedDir)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UIModule" HintPath="$(GameManagedDir)/UnityEngine.UIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameManagedDir)/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(GameManagedDir)/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="BepInEx.Core" HintPath="$(BepInExCoreDir)/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.Mono" HintPath="$(BepInExCoreDir)/BepInEx.Unity.Mono.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCoreDir)/0Harmony.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="VerifyEndingListInPauseMenuLocalization" BeforeTargets="CoreCompile">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)Verify-Package.py&quot; --localization &quot;$(MSBuildThisFileDirectory)Localization&quot;" />
+  </Target>
+  <Target Name="VerifyEndingListInPauseMenuOutput" AfterTargets="CopyFilesToOutputDirectory">
+    <Exec Command="python &quot;$(MSBuildThisFileDirectory)Verify-Package.py&quot; --localization &quot;$(MSBuildThisFileDirectory)Localization&quot; --output &quot;$(TargetDir).&quot;" />
+  </Target>
+</Project>

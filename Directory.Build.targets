@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <_UiPolicyProjectPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)Build/UiPolicy/UiPolicy.csproj'))</_UiPolicyProjectPath>
+    <Ai2uUiSourceRoot>$(MSBuildThisFileDirectory)SharedUi</Ai2uUiSourceRoot>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectFullPath)' != '$(_UiPolicyProjectPath)'">
+    <CompilerVisibleProperty Include="Ai2uUiSourceRoot" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Build/UiPolicy/UiPolicy.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" GlobalPropertiesToRemove="TargetFramework" />
+    <Compile Remove="$(MSBuildThisFileDirectory)Build/**/*.cs" />
+  </ItemGroup>
+  <Target Name="RejectBundledUiAssets" BeforeTargets="CoreCompile" Condition="'$(MSBuildProjectFullPath)' != '$(_UiPolicyProjectPath)'">
+    <ItemGroup>
+      <_UiCandidate Include="@(Content);@(None);@(Resource)" />
+      <_UiBundled Include="@(_UiCandidate)" Condition="('%(_UiCandidate.Extension)' == '.png' Or '%(_UiCandidate.Extension)' == '.jpg' Or '%(_UiCandidate.Extension)' == '.jpeg' Or '%(_UiCandidate.Extension)' == '.ttf' Or '%(_UiCandidate.Extension)' == '.otf' Or '%(_UiCandidate.Extension)' == '.asset' Or '%(_UiCandidate.Extension)' == '.assets' Or '%(_UiCandidate.Extension)' == '.prefab' Or '%(_UiCandidate.Extension)' == '.bundle') And '%(_UiCandidate.CopyToOutputDirectory)' != '' And '%(_UiCandidate.CopyToOutputDirectory)' != 'Never'" />
+    </ItemGroup>
+    <Error Condition="'@(EmbeddedResource)' != '' Or '@(_UiBundled)' != ''" Text="AI2UUI002: UI assets must be referenced through NativeUiReferences; embedded or copied UI assets are not allowed." />
+  </Target>
+</Project>

@@ -1,0 +1,3 @@
+# Keep the pinned official license and shipped localization byte-identical on Windows.
+LICENSE.txt text eol=lf
+Localization/*.json text eol=lf

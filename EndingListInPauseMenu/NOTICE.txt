@@ -1,0 +1,11 @@
+AI2U Ending List in Pause Menu
+Required Notice: Copyright 2026 KwaiBird
+
+The Mod code and Mod-authored localization in this package are offered under
+PolyForm Noncommercial License 1.0.0, selected by the project author.
+See LICENSE.txt and https://polyformproject.org/licenses/noncommercial/1.0.0
+for the exact terms. Retain the Required Notice above when redistributing.
+
+The original game, Unity, BepInEx, Harmony and Newtonsoft.Json are not included
+and remain subject to their respective rights and terms. This Mod license
+does not grant licenses to those third-party works.
