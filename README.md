@@ -1,78 +1,80 @@
 # AI2U Ending List in Pause Menu
 
-Steam版『[AI2U: With You 'Til The End](https://store.steampowered.com/app/2880730/)』の**ポーズメニューに、現在の章のエンディング一覧を追加するMod**です。ステージを離れずに、エンディングの収集状況や説明を確認できます。
+[日本語](README_JA.md)
 
-補助機能として、ポーズメニューの追加一覧と章入口の既存一覧に、未解放タイトルの表示／非表示ボタンを追加します。
+A mod for the Steam version of **[AI2U: With You 'Til The End](https://store.steampowered.com/app/2880730/)** that **adds the current chapter's ending list to the pause menu**. Check your ending collection and descriptions without leaving the stage.
 
-どちらのボタンでも同じ表示設定を切り替えられます。初期状態では未解放タイトルを「???」で隠します。表示すると未解放のタイトルも読めるため、ネタバレを避けたい場合は非表示のまま使用してください。
+As an additional feature, it adds a button to show or hide locked ending titles on both the new pause-menu list and the existing stage-entrance list.
 
-## 必要環境
+Both buttons control the same display setting. Locked titles are hidden as “???” by default. Showing them reveals spoilers, so leave them hidden if you prefer to discover endings yourself.
 
-Windows 10/11 64ビットにインストールされたSteam版AI2U本編と、BepInEx 6 Unity Mono x64が必要です。動作確認環境はゲームBuild 25238544、BepInEx 6.0.0-be.791です。
+## Requirements
 
-## 導入・更新
+Requires the full Steam AI2U game installed on Windows 10/11 64-bit, and BepInEx 6 Unity Mono x64. Tested with game Build 25238544 and BepInEx 6.0.0-be.791.
 
-### BepInExの導入（未導入の場合）
+## Installation and updates
 
-1. ゲームを終了します。
-2. [BepInEx公式Bleeding Edge配布ページ](https://builds.bepinex.dev/projects/bepinex_be)を開き、**BepInEx Unity (Mono) for Windows (x64) games**のZIPをダウンロードします。ファイル名の `Unity.Mono-win-x64` が目印です。
-3. SteamライブラリでAI2Uの［管理］→［ローカルファイルを閲覧］を開き、その中の **Gameフォルダー**を開きます。`AI2U - With you til the end.exe` がある場所です。
-4. ダウンロードしたZIPを展開し、**中身すべて**をGameフォルダーへコピーします。`BepInEx` フォルダー、`winhttp.dll`、`doorstop_config.ini` などがゲームのEXEと同じ階層になるように配置してください。
-5. SteamからAI2U本編を一度起動して終了します。`Game/BepInEx/config` が作成されたことを確認してください。
+### Install BepInEx (if not already installed)
 
-詳しくは[BepInEx公式のUnity Mono導入ガイド](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_mono.html)を参照してください。
+1. Close the game.
+2. Open the [official BepInEx Bleeding Edge downloads](https://builds.bepinex.dev/projects/bepinex_be) and download the ZIP labeled **BepInEx Unity (Mono) for Windows (x64) games**. Look for `Unity.Mono-win-x64` in the filename.
+3. In your Steam library, open AI2U's **Manage → Browse local files**, then open the **Game** folder inside it. This is the folder containing `AI2U - With you til the end.exe`.
+4. Extract the downloaded ZIP and copy **all of its contents** into the Game folder. The `BepInEx` folder, `winhttp.dll`, `doorstop_config.ini` and other included files should be alongside the game executable.
+5. Launch the full AI2U game from Steam once, then close it. Check that `Game/BepInEx/config` has been created.
 
-### このModの導入
+For details, see the [official BepInEx Unity Mono installation guide](https://docs.bepinex.dev/master/articles/user_guide/installation/unity_mono.html).
 
-1. ゲームを終了します。
-2. SteamライブラリでAI2Uの［管理］→［ローカルファイルを閲覧］を開き、その中の **Gameフォルダー**を開きます。
-3. 配布ZIPを展開し、中の **BepInExフォルダー**をGameフォルダーへコピーします。フォルダーの結合を求められた場合は結合してください。
-4. SteamからAI2U本編を起動します。
+### Install this mod
 
-配置後は次の構成になります。言語ファイルは9言語分すべてをコピーしてください。
+1. Close the game.
+2. In your Steam library, open AI2U's **Manage → Browse local files**, then open the **Game** folder inside it.
+3. Extract the release ZIP and copy its **BepInEx** folder into the Game folder. Merge folders when prompted.
+4. Launch the full AI2U game from Steam.
+
+The installed files should be at:
 
 ```text
 Game/BepInEx/plugins/AI2U.EndingListInPauseMenu.dll
-Game/BepInEx/plugins/AI2U.EndingListInPauseMenu/Localization/*.json （9言語）
+Game/BepInEx/plugins/AI2U.EndingListInPauseMenu/Localization/*.json
 ```
 
-更新時もゲームを終了し、このModのDLLと言語ファイルを置き換えます。古いDLLを別名でplugins内に残さないでください。設定ファイルはそのまま使用できます。
+To update, close the game and replace this mod's DLL and language files. Do not leave renamed copies of the old DLL inside plugins. All nine language files are required. You can keep your settings file.
 
-## 操作と設定
+## Usage and settings
 
-ステージ内でポーズメニューを開くと、右側にエンディング一覧と未解放タイトルの表示／非表示ボタンが表示されます。このボタンは、心の庭から章を選んだ時に、章入口のエンディング一覧の下にも表示されます。アイコンにマウスポインターを重ねると説明を確認できます。
+Open the pause menu during a stage to see the ending list and the button to show or hide locked titles on the right. This button also appears below the stage entrance's ending list when you select a chapter from the Mind Garden. Hover over an icon to read its description.
 
-［未解放のタイトルを表示］をクリックすると、未解放のタイトルを表示します。ボタンが［未解放のタイトルを隠す］に変わり、クリックすると再び隠します。切替ボタンはマウスで操作します。表示設定は章入口とポーズメニューで共通です。
+Click **Show locked titles** to reveal locked ending titles. The button changes to **Hide locked titles**; click it to hide them again. Use the mouse to operate the toggle button. The choice is shared between the stage entrance and pause menu.
 
-導入前のエンディング解放状況をそのまま利用できます。導入後にクリアし直す必要はありません。タイトルの表示切替では、エンディングの解放状況・アイコンの色・実績は変わりません。
+Your existing ending unlock history is used immediately; you do not need to replay endings after installation. Toggling title visibility does not change ending unlocks, icon colors or achievements.
 
-表示設定は `Game/BepInEx/config/ai2u.endinglistinpausemenu.json` に保存し、次回起動で復元します。設定ファイルは初めて表示を切り替えた際に作成されます。通常はゲーム内のボタンだけで変更できます。
+The choice is stored in `Game/BepInEx/config/ai2u.endinglistinpausemenu.json` and restored on the next launch. The file is created when you first toggle title visibility. Normally, you only need the in-game button to change it.
 
-設定の読込に失敗した場合は元のファイルを保持し、タイトルを隠します。保存に失敗した場合は直前の表示設定を維持し、ボタンにエラーを表示します。設定を初期化する場合は、ゲーム終了後にこのMod専用ファイルを退避または削除してください。次回起動時は非表示になります。
+If the settings cannot be read, the original file is preserved and locked titles are hidden. If saving fails, the previous display choice is retained and the button shows an error. To reset the setting, close the game and move or delete this mod-specific file. Titles will be hidden on the next launch.
 
-ボタンの言語はゲームの表示言語に従います。中国語、英語、スペイン語、日本語、ドイツ語、ロシア語、アラビア語、ポーランド語、フランス語の翻訳を収録しています。エンディング名と説明はゲーム本体の翻訳を使用します。
+The button follows the game's display language. Translations are included for Chinese, English, Spanish, Japanese, German, Russian, Arabic, Polish and French. Ending names and descriptions use the game's own translations.
 
-## 一覧が表示されない場合
+## If the list does not appear
 
-導入先がGameフォルダー内のBepInExであることと、DLL・9言語分のファイルが上記の配置になっていることを確認してください。エラーの詳細は `Game/BepInEx/LogOutput.log` に記録されます。
+Check that the mod is installed in BepInEx inside the Game folder, with the DLL and all nine language files at the paths shown above. Error details are recorded in `Game/BepInEx/LogOutput.log`.
 
-## 削除
+## Uninstall
 
-ゲームを終了し、次のファイルとフォルダーを削除してください。
+Close the game and remove the following file and folder:
 
 - `Game/BepInEx/plugins/AI2U.EndingListInPauseMenu.dll`
 - `Game/BepInEx/plugins/AI2U.EndingListInPauseMenu/`
 
-表示設定も削除する場合は、`Game/BepInEx/config/ai2u.endinglistinpausemenu.json` を削除してください。
+To remove the display setting as well, delete `Game/BepInEx/config/ai2u.endinglistinpausemenu.json`.
 
-## 開発・動作確認
+## Development and verification
 
-OpenAI Codexの支援を受けて開発しました。Mod作者が実ゲームで動作確認を行いました。
+OpenAI Codex assisted development. The mod author verified the mod in-game.
 
-## ライセンス
+## License
 
 Copyright 2026 KwaiBird
 
-PolyForm Noncommercial License 1.0.0。利用条件は同梱の `LICENSE.txt` と `NOTICE.txt` を参照してください。
+PolyForm Noncommercial License 1.0.0. See the included `LICENSE.txt` and `NOTICE.txt` for the terms of use.
 
-ゲームおよびそのコンテンツに関するすべての権利は、それぞれの権利者に帰属します。第三者製コンポーネントの権利は、それぞれの所有者に帰属します。
+All rights in the game and its content remain with their respective rights holders. Third-party components remain the property of their respective owners.

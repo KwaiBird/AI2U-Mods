@@ -57,7 +57,7 @@ def main():
         if raw != (build / 'AI2U.EndingListInPauseMenu/Localization' / name).read_bytes():
             raise ValueError('Stale localization output: ' + name)
         payload['BepInEx/plugins/AI2U.EndingListInPauseMenu/Localization/' + name] = raw
-    for name in ('README.md', 'README_EN.md', 'LICENSE.txt', 'NOTICE.txt', 'CHANGELOG.md'):
+    for name in ('README.md', 'README_JA.md', 'LICENSE.txt', 'NOTICE.txt', 'CHANGELOG.md'):
         payload[name] = (source / name).read_bytes()
     if sha(payload['LICENSE.txt']) != 'ffcca38841adb694b6f380647e15f17c446a4d1656fed51a1e2041d064c94cc8':
         raise ValueError('License text changed')
